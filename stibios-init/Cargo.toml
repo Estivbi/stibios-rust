@@ -2,6 +2,7 @@
 name = "stibios-init"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 description = "CLI scaffolding para proyectos con metodología SDD/TDD y agentes - Curso aprenderust.dev Hitos 1-7"

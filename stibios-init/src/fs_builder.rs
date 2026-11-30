@@ -13,6 +13,13 @@ pub enum ErrorInit {
     Io(std::io::Error),
     DirectorioYaExiste(PathBuf),
     RutaInvalida(String),
+    /// Problema al localizar o descargar stibios-kit
+    Kit(String),
+    /// Un script del kit terminó con error
+    ScriptFallo {
+        script: String,
+        codigo: Option<i32>,
+    },
 }
 
 impl fmt::Display for ErrorInit {
@@ -24,6 +31,11 @@ impl fmt::Display for ErrorInit {
                 write!(f, "El directorio de destino ya existe y no está vacío: {}. Usa --force para sobrescribir.", p.display())
             }
             ErrorInit::RutaInvalida(msg) => write!(f, "Ruta no válida: {msg}"),
+            ErrorInit::Kit(msg) => write!(f, "stibios-kit: {msg}"),
+            ErrorInit::ScriptFallo { script, codigo } => match codigo {
+                Some(c) => write!(f, "el script {script} del kit terminó con código {c}"),
+                None => write!(f, "el script {script} del kit fue interrumpido"),
+            },
         }
     }
 }
@@ -69,7 +81,11 @@ pub fn construir_estructura(
                 "  \x1b[33m[DRY-RUN]\x1b[0m {:<8} {}  \x1b[2m({}) - {}\x1b[0m",
                 elem.tipo,
                 elem.ruta_relativa,
-                if elem.tipo == TipoElemento::Carpeta { "dir" } else { "file" },
+                if elem.tipo == TipoElemento::Carpeta {
+                    "dir"
+                } else {
+                    "file"
+                },
                 elem.descripcion
             );
             contador_creados += 1;

@@ -15,12 +15,15 @@ impl GeneradorPlantilla for PlantillaMinimal {
         "Estructura mínima indispensable con CLAUDE.md y carpetas esenciales"
     }
 
-    fn generar_elementos(&self, nombre_proyecto: &str) -> Vec<ElementoEstructura> {
+    fn generar_elementos(&self, _nombre_proyecto: &str) -> Vec<ElementoEstructura> {
         vec![
             ElementoEstructura::carpeta("specs", "Especificaciones ligeras"),
             ElementoEstructura::carpeta("src", "Código fuente principal"),
-            ElementoEstructura::archivo("CLAUDE.md", "Contexto básico para agentes", Some(format!("# {nombre_proyecto}\nProyecto ágil con agentes autónomos.\n"))),
-            ElementoEstructura::archivo(".gitignore", "Archivos ignorados", Some("/target\n".into())),
+            ElementoEstructura::archivo(
+                ".gitignore",
+                "Archivos ignorados",
+                Some("/target\n".into()),
+            ),
         ]
     }
 }
