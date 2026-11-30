@@ -20,17 +20,26 @@ pub fn mostrar_linea_de_tiempo(sesion: &Sesion) {
     let stats = sesion.estadisticas();
     let max_ms = eventos.iter().map(|e| e.duracion_ms).max().unwrap_or(1);
 
-    println!("\n\x1b[1;36m======================================================================\x1b[0m");
     println!(
-        "\x1b[1;37m  AGENT-REPLAY · Reproductor de Sesión de Agente\x1b[0m"
+        "\n\x1b[1;36m======================================================================\x1b[0m"
     );
-    println!("\x1b[1;36m======================================================================\x1b[0m");
+    println!("\x1b[1;37m  AGENT-REPLAY · Reproductor de Sesión de Agente\x1b[0m");
+    println!(
+        "\x1b[1;36m======================================================================\x1b[0m"
+    );
     println!("  \x1b[1mAgente:\x1b[0m      {}", sesion.agente);
     println!("  \x1b[1mObjetivo:\x1b[0m    {}", sesion.descripcion);
-    println!("  \x1b[1mDuración:\x1b[0m    {}s en sesión · {} llamadas totales", sesion.duracion_total_segundos, stats.total_eventos);
-    println!("\x1b[1;36m----------------------------------------------------------------------\x1b[0m");
+    println!(
+        "  \x1b[1mDuración:\x1b[0m    {}s en sesión · {} llamadas totales",
+        sesion.duracion_total_segundos, stats.total_eventos
+    );
+    println!(
+        "\x1b[1;36m----------------------------------------------------------------------\x1b[0m"
+    );
     println!("  \x1b[2mTiempo  Herramienta  Duración     Gráfico               Detalle\x1b[0m");
-    println!("\x1b[1;36m----------------------------------------------------------------------\x1b[0m");
+    println!(
+        "\x1b[1;36m----------------------------------------------------------------------\x1b[0m"
+    );
 
     for evento in eventos {
         let velocidad = evento.nivel_velocidad();
@@ -48,7 +57,10 @@ pub fn mostrar_linea_de_tiempo(sesion: &Sesion) {
         let detalle = evento.resumen_detalle();
         // Truncamos detalle si supera 42 caracteres para no desbordar
         let detalle_corto = if detalle.chars().count() > 42 {
-            format!("{}…", &detalle[..detalle.char_indices().nth(40).map_or(40, |(idx, _)| idx)])
+            format!(
+                "{}…",
+                &detalle[..detalle.char_indices().nth(40).map_or(40, |(idx, _)| idx)]
+            )
         } else {
             detalle.to_string()
         };
@@ -64,13 +76,17 @@ pub fn mostrar_linea_de_tiempo(sesion: &Sesion) {
 }
 
 fn mostrar_resumen_estadisticas(stats: &EstadisticasSesion) {
-    println!("\x1b[1;36m----------------------------------------------------------------------\x1b[0m");
+    println!(
+        "\x1b[1;36m----------------------------------------------------------------------\x1b[0m"
+    );
     println!("\x1b[1;37m  RESUMEN & MÉTRICAS POR HERRAMIENTA\x1b[0m");
-    println!("\x1b[1;36m----------------------------------------------------------------------\x1b[0m");
+    println!(
+        "\x1b[1;36m----------------------------------------------------------------------\x1b[0m"
+    );
 
     let mut herramientas: Vec<_> = stats.desglose.iter().collect();
     // Ordenamos por cantidad de llamadas descendente
-    herramientas.sort_by(|a, b| b.1.cantidad.cmp(&a.1.cantidad));
+    herramientas.sort_by_key(|b| std::cmp::Reverse(b.1.cantidad));
 
     for (herr, metrica) in herramientas {
         println!(
@@ -84,7 +100,9 @@ fn mostrar_resumen_estadisticas(stats: &EstadisticasSesion) {
         );
     }
 
-    println!("\x1b[1;36m----------------------------------------------------------------------\x1b[0m");
+    println!(
+        "\x1b[1;36m----------------------------------------------------------------------\x1b[0m"
+    );
     println!(
         "  \x1b[1mTotal:\x1b[0m {} ms ({:.2}s) de cómputo en herramientas | Errores: {}\n",
         stats.duracion_total_ms,

@@ -3,15 +3,15 @@
 //! Hito 5 (Lecciones 17-20): Traits y Polimorfismo
 //! Hito 6 (Lección 23): Punteros Inteligentes Box<dyn Trait>
 
-pub mod trait_plantilla;
+pub mod minimal;
 pub mod sdd;
 pub mod tdd;
-pub mod minimal;
+pub mod trait_plantilla;
 
-pub use trait_plantilla::GeneradorPlantilla;
+pub use minimal::PlantillaMinimal;
 pub use sdd::PlantillaSdd;
 pub use tdd::PlantillaTdd;
-pub use minimal::PlantillaMinimal;
+pub use trait_plantilla::GeneradorPlantilla;
 
 use crate::modelo::Metodologia;
 

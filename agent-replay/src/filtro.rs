@@ -6,7 +6,7 @@ use crate::modelo::{Evento, Herramienta};
 
 /// Lección 21: Función de orden superior que acepta un closure como predicado.
 /// Usa referencias a eventos `&Evento` para no clonar ni mover ownership.
-pub fn filtrar_eventos<'a, F>(eventos: &'a [Evento], predicado: F) -> Vec<&'a Evento>
+pub fn filtrar_eventos<F>(eventos: &[Evento], predicado: F) -> Vec<&Evento>
 where
     F: Fn(&Evento) -> bool,
 {

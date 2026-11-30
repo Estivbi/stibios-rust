@@ -91,7 +91,9 @@ pub fn sesion_demo() -> Sesion {
             Herramienta::Bash,
             2_450,
             Some("cargo test --test router_tests".to_string()),
-            EstadoEjecucion::Error("assertion failed: router.match('/api/v1') == Some(Handler)".to_string()),
+            EstadoEjecucion::Error(
+                "assertion failed: router.match('/api/v1') == Some(Handler)".to_string(),
+            ),
         ),
         Evento::nuevo(
             5,

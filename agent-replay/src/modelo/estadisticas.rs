@@ -66,10 +66,14 @@ impl EstadisticasSesion {
 
     pub fn herramienta_mas_usada(&self) -> Option<(&Herramienta, &MetricasHerramienta)> {
         // Hito 6: max_by_key con closure
-        self.desglose.iter().max_by_key(|(_, metrica)| metrica.cantidad)
+        self.desglose
+            .iter()
+            .max_by_key(|(_, metrica)| metrica.cantidad)
     }
 
     pub fn herramienta_mas_lenta(&self) -> Option<(&Herramienta, &MetricasHerramienta)> {
-        self.desglose.iter().max_by_key(|(_, metrica)| metrica.duracion_total_ms)
+        self.desglose
+            .iter()
+            .max_by_key(|(_, metrica)| metrica.duracion_total_ms)
     }
 }
