@@ -1,8 +1,8 @@
 // agent-replay · Estructura de Sesión
 // Hito 3 & 4: Modelado orientado a datos con Vec<Evento>
 
-use super::evento::Evento;
 use super::estadisticas::EstadisticasSesion;
+use super::evento::Evento;
 use serde::{Deserialize, Serialize};
 
 /// Representa una sesión completa ejecutada por un agente autónomo
@@ -28,7 +28,8 @@ impl Sesion {
 
     pub fn agregar_evento(&mut self, evento: Evento) {
         if evento.segundo_inicio + (evento.duracion_ms / 1000) > self.duracion_total_segundos {
-            self.duracion_total_segundos = evento.segundo_inicio + ((evento.duracion_ms + 999) / 1000);
+            self.duracion_total_segundos =
+                evento.segundo_inicio + evento.duracion_ms.div_ceil(1000);
         }
         self.eventos.push(evento);
     }

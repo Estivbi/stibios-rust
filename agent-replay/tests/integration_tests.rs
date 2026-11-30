@@ -78,7 +78,8 @@ fn test_filtros_con_closures_e_iteradores() {
 fn test_serializacion_deserializacion_json() {
     let sesion_orig = sesion_demo();
     let json_str = serde_json::to_string(&sesion_orig).expect("Debe serializar a JSON");
-    let sesion_recup: Sesion = serde_json::from_str(&json_str).expect("Debe deserializar desde JSON");
+    let sesion_recup: Sesion =
+        serde_json::from_str(&json_str).expect("Debe deserializar desde JSON");
 
     assert_eq!(sesion_orig.agente, sesion_recup.agente);
     assert_eq!(sesion_orig.eventos.len(), sesion_recup.eventos.len());

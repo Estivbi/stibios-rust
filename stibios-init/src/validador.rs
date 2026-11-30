@@ -18,8 +18,12 @@ impl fmt::Display for ErrorValidacion {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ErrorValidacion::Vacio => write!(f, "El nombre no puede estar vacío"),
-            ErrorValidacion::DemasiadoCorto => write!(f, "El nombre debe tener al menos 2 caracteres"),
-            ErrorValidacion::DemasiadoLargo => write!(f, "El nombre no puede superar los 64 caracteres"),
+            ErrorValidacion::DemasiadoCorto => {
+                write!(f, "El nombre debe tener al menos 2 caracteres")
+            }
+            ErrorValidacion::DemasiadoLargo => {
+                write!(f, "El nombre no puede superar los 64 caracteres")
+            }
             ErrorValidacion::EmpiezaPorNumeroOGuion => {
                 write!(f, "El nombre debe comenzar por una letra (a-z o A-Z)")
             }
@@ -28,7 +32,10 @@ impl fmt::Display for ErrorValidacion {
                 "El carácter '{c}' no está permitido. Solo se permiten letras, números, '-' y '_'"
             ),
             ErrorValidacion::PalabraReservada(palabra) => {
-                write!(f, "'{palabra}' es una palabra reservada del sistema o de Rust")
+                write!(
+                    f,
+                    "'{palabra}' es una palabra reservada del sistema o de Rust"
+                )
             }
         }
     }

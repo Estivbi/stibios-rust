@@ -63,17 +63,13 @@ fn ejecutar_bucle_eventos(
                         }
                     }
                     KeyCode::Up | KeyCode::Char('k') => {
-                        if indice_seleccionado > 0 {
-                            indice_seleccionado -= 1;
-                        }
+                        indice_seleccionado = indice_seleccionado.saturating_sub(1);
                     }
                     KeyCode::Home => {
                         indice_seleccionado = 0;
                     }
-                    KeyCode::End => {
-                        if !eventos.is_empty() {
-                            indice_seleccionado = eventos.len() - 1;
-                        }
+                    KeyCode::End if !eventos.is_empty() => {
+                        indice_seleccionado = eventos.len() - 1;
                     }
                     _ => {}
                 }
@@ -105,15 +101,35 @@ fn renderizar_interfaz(
 
     // 1. Cabecera
     let titulo = Line::from(vec![
-        Span::styled(" 🦀 AGENT-REPLAY ", Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)),
-        Span::styled(format!("· Agente: {} ", sesion.agente), Style::default().fg(Color::White)),
+        Span::styled(
+            " 🦀 AGENT-REPLAY ",
+            Style::default()
+                .fg(Color::Cyan)
+                .add_modifier(Modifier::BOLD),
+        ),
+        Span::styled(
+            format!("· Agente: {} ", sesion.agente),
+            Style::default().fg(Color::White),
+        ),
     ]);
     let subtitulo = Line::from(vec![
-        Span::styled(format!(" Misión: {} ", sesion.descripcion), Style::default().fg(Color::DarkGray)),
-        Span::styled(format!(" [{} eventos | {} ms total] ", stats.total_eventos, stats.duracion_total_ms), Style::default().fg(Color::Yellow)),
+        Span::styled(
+            format!(" Misión: {} ", sesion.descripcion),
+            Style::default().fg(Color::DarkGray),
+        ),
+        Span::styled(
+            format!(
+                " [{} eventos | {} ms total] ",
+                stats.total_eventos, stats.duracion_total_ms
+            ),
+            Style::default().fg(Color::Yellow),
+        ),
     ]);
-    let cabecera = Paragraph::new(vec![titulo, subtitulo])
-        .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(Color::Cyan)));
+    let cabecera = Paragraph::new(vec![titulo, subtitulo]).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .border_style(Style::default().fg(Color::Cyan)),
+    );
     f.render_widget(cabecera, chunks[0]);
 
     // 2. Cuerpo: Timeline a la izquierda (60%) y Detalle/Métricas a la derecha (40%)
@@ -139,11 +155,29 @@ fn renderizar_interfaz(
             let mark = if e.estado.es_exito() { "✔" } else { "✖" };
 
             let linea = Line::from(vec![
-                Span::styled(prefix, Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)),
-                Span::styled(format!("t+{:>2}s ", e.segundo_inicio), Style::default().fg(Color::DarkGray)),
+                Span::styled(
+                    prefix,
+                    Style::default()
+                        .fg(Color::Cyan)
+                        .add_modifier(Modifier::BOLD),
+                ),
+                Span::styled(
+                    format!("t+{:>2}s ", e.segundo_inicio),
+                    Style::default().fg(Color::DarkGray),
+                ),
                 Span::raw(format!("{icono} {:<5} ", e.herramienta.como_str())),
-                Span::styled(format!("{:>5} ms ", e.duracion_ms), Style::default().fg(color_vel)),
-                Span::styled(format!("[{mark}] "), Style::default().fg(if e.estado.es_exito() { Color::Green } else { Color::Red })),
+                Span::styled(
+                    format!("{:>5} ms ", e.duracion_ms),
+                    Style::default().fg(color_vel),
+                ),
+                Span::styled(
+                    format!("[{mark}] "),
+                    Style::default().fg(if e.estado.es_exito() {
+                        Color::Green
+                    } else {
+                        Color::Red
+                    }),
+                ),
             ]);
 
             if es_sel {
@@ -154,13 +188,12 @@ fn renderizar_interfaz(
         })
         .collect();
 
-    let lista = List::new(items)
-        .block(
-            Block::default()
-                .title(" Línea de Tiempo (↑/↓ o j/k para navegar) ")
-                .borders(Borders::ALL)
-                .border_style(Style::default().fg(Color::Blue)),
-        );
+    let lista = List::new(items).block(
+        Block::default()
+            .title(" Línea de Tiempo (↑/↓ o j/k para navegar) ")
+            .borders(Borders::ALL)
+            .border_style(Style::default().fg(Color::Blue)),
+    );
     f.render_widget(lista, cuerpo_chunks[0]);
 
     // Panel Derecho: Detalle del evento seleccionado y Métricas
@@ -180,31 +213,58 @@ fn renderizar_interfaz(
         let contenido = vec![
             Line::from(vec![
                 Span::styled("ID Evento: ", Style::default().fg(Color::DarkGray)),
-                Span::styled(format!("#{}", ev.id), Style::default().add_modifier(Modifier::BOLD)),
+                Span::styled(
+                    format!("#{}", ev.id),
+                    Style::default().add_modifier(Modifier::BOLD),
+                ),
             ]),
             Line::from(vec![
                 Span::styled("Herramienta: ", Style::default().fg(Color::DarkGray)),
-                Span::styled(format!("{} {}", ev.herramienta.icono(), ev.herramienta.como_str()), Style::default().fg(Color::Cyan)),
+                Span::styled(
+                    format!("{} {}", ev.herramienta.icono(), ev.herramienta.como_str()),
+                    Style::default().fg(Color::Cyan),
+                ),
             ]),
             Line::from(vec![
                 Span::styled("Duración: ", Style::default().fg(Color::DarkGray)),
-                Span::styled(format!("{} ms ({})", ev.duracion_ms, ev.nivel_velocidad().etiqueta()), Style::default().fg(Color::Yellow)),
+                Span::styled(
+                    format!(
+                        "{} ms ({})",
+                        ev.duracion_ms,
+                        ev.nivel_velocidad().etiqueta()
+                    ),
+                    Style::default().fg(Color::Yellow),
+                ),
             ]),
             Line::from(vec![
                 Span::styled("Estado: ", Style::default().fg(Color::DarkGray)),
-                Span::styled(estado_txt, Style::default().fg(if ev.estado.es_exito() { Color::Green } else { Color::Red })),
+                Span::styled(
+                    estado_txt,
+                    Style::default().fg(if ev.estado.es_exito() {
+                        Color::Green
+                    } else {
+                        Color::Red
+                    }),
+                ),
             ]),
             Line::from(""),
-            Line::from(Span::styled("Detalle / Parámetros:", Style::default().fg(Color::White).add_modifier(Modifier::UNDERLINED))),
+            Line::from(Span::styled(
+                "Detalle / Parámetros:",
+                Style::default()
+                    .fg(Color::White)
+                    .add_modifier(Modifier::UNDERLINED),
+            )),
             Line::from(Span::styled(detalle_txt, Style::default().fg(Color::White))),
         ];
 
-        Paragraph::new(contenido)
-            .wrap(Wrap { trim: true })
-            .block(Block::default().title(" Inspector de Evento ").borders(Borders::ALL).border_style(Style::default().fg(Color::Green)))
+        Paragraph::new(contenido).wrap(Wrap { trim: true }).block(
+            Block::default()
+                .title(" Inspector de Evento ")
+                .borders(Borders::ALL)
+                .border_style(Style::default().fg(Color::Green)),
+        )
     } else {
-        Paragraph::new("Sin eventos seleccionados")
-            .block(Block::default().borders(Borders::ALL))
+        Paragraph::new("Sin eventos seleccionados").block(Block::default().borders(Borders::ALL))
     };
     f.render_widget(detalle_widget, derecha_chunks[0]);
 
@@ -232,8 +292,11 @@ fn renderizar_interfaz(
         ],
     )
     .header(
-        Row::new(vec!["Herramienta", "Llamadas", "Total ms", "Prom."])
-            .style(Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)),
+        Row::new(vec!["Herramienta", "Llamadas", "Total ms", "Prom."]).style(
+            Style::default()
+                .fg(Color::Cyan)
+                .add_modifier(Modifier::BOLD),
+        ),
     )
     .block(
         Block::default()
@@ -245,16 +308,36 @@ fn renderizar_interfaz(
 
     // 3. Barra de estado inferior
     let info_pie = Line::from(vec![
-        Span::styled(" [q/Esc] ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
+        Span::styled(
+            " [q/Esc] ",
+            Style::default()
+                .fg(Color::Yellow)
+                .add_modifier(Modifier::BOLD),
+        ),
         Span::raw("Salir  "),
-        Span::styled(" [j/k o ↑/↓] ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
+        Span::styled(
+            " [j/k o ↑/↓] ",
+            Style::default()
+                .fg(Color::Yellow)
+                .add_modifier(Modifier::BOLD),
+        ),
         Span::raw("Navegar timeline  "),
-        Span::styled(" [Home/End] ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
+        Span::styled(
+            " [Home/End] ",
+            Style::default()
+                .fg(Color::Yellow)
+                .add_modifier(Modifier::BOLD),
+        ),
         Span::raw("Inicio/Fin  "),
-        Span::styled(" | aprenderust.dev Hitos 1-7 ", Style::default().fg(Color::DarkGray)),
+        Span::styled(
+            " | aprenderust.dev Hitos 1-7 ",
+            Style::default().fg(Color::DarkGray),
+        ),
     ]);
-    let pie = Paragraph::new(info_pie)
-        .alignment(Alignment::Center)
-        .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(Color::DarkGray)));
+    let pie = Paragraph::new(info_pie).alignment(Alignment::Center).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .border_style(Style::default().fg(Color::DarkGray)),
+    );
     f.render_widget(pie, chunks[2]);
 }
