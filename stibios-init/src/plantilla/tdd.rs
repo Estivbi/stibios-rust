@@ -26,11 +26,21 @@ impl GeneradorPlantilla for PlantillaTdd {
 
         vec![
             ElementoEstructura::carpeta("tests/unit", "Pruebas unitarias de componentes"),
-            ElementoEstructura::carpeta("tests/integration", "Pruebas de integración de extremo a extremo"),
+            ElementoEstructura::carpeta(
+                "tests/integration",
+                "Pruebas de integración de extremo a extremo",
+            ),
             ElementoEstructura::carpeta("tests/fixtures", "Datos de prueba estáticos"),
-            ElementoEstructura::archivo("tests/README.md", "Guía y convención de pruebas TDD", Some(readme_tests)),
-            ElementoEstructura::archivo("CLAUDE.md", "Contexto enfocado en testing primero", Some(format!("# Contexto TDD: {nombre_proyecto}\nPrioridad absoluta a la cobertura de pruebas.\n"))),
-            ElementoEstructura::archivo(".gitignore", "Ignorar artefactos de compilación", Some("/target\nCargo.lock\n".into())),
+            ElementoEstructura::archivo(
+                "tests/README.md",
+                "Guía y convención de pruebas TDD",
+                Some(readme_tests),
+            ),
+            ElementoEstructura::archivo(
+                ".gitignore",
+                "Ignorar artefactos de compilación",
+                Some("/target\nCargo.lock\n".into()),
+            ),
         ]
     }
 }

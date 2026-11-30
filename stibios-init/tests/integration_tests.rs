@@ -1,6 +1,7 @@
 // stibios-init · Tests de Integración
 // Hito 7: Tests de validación de nombres, plantillas y pipeline
 
+use std::path::PathBuf;
 use stibios_init::{
     construir_estructura,
     modelo::{ConfiguracionProyecto, Metodologia},
@@ -8,7 +9,6 @@ use stibios_init::{
     pipeline::{ContextoEjecucion, Pipeline},
     validador::{validar_nombre_proyecto, ErrorValidacion},
 };
-use std::path::PathBuf;
 
 #[test]
 fn test_validacion_nombres_correctos() {
@@ -20,7 +20,10 @@ fn test_validacion_nombres_correctos() {
 #[test]
 fn test_validacion_nombres_incorrectos() {
     assert_eq!(validar_nombre_proyecto(""), Err(ErrorValidacion::Vacio));
-    assert_eq!(validar_nombre_proyecto("a"), Err(ErrorValidacion::DemasiadoCorto));
+    assert_eq!(
+        validar_nombre_proyecto("a"),
+        Err(ErrorValidacion::DemasiadoCorto)
+    );
     assert_eq!(
         validar_nombre_proyecto("123-proyecto"),
         Err(ErrorValidacion::EmpiezaPorNumeroOGuion)
@@ -43,16 +46,21 @@ fn test_validacion_nombres_incorrectos() {
 fn test_plantillas_elementos() {
     let p_sdd = obtener_plantilla(Metodologia::Sdd);
     let elems_sdd = p_sdd.generar_elementos("test-sdd");
-    assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "stibios.config.yml"));
-    assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "AGENTS.md"));
-    assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "CLAUDE.md"));
-    assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "DESIGN.md"));
+    // La config, AGENTS.md, CLAUDE.md y DESIGN.md los instala el kit, no la plantilla.
+    for del_kit in ["stibios.config.yml", "AGENTS.md", "CLAUDE.md", "DESIGN.md"] {
+        assert!(
+            !elems_sdd.iter().any(|e| e.ruta_relativa == del_kit),
+            "{del_kit}"
+        );
+    }
     assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "docs/specs"));
     assert!(elems_sdd.iter().any(|e| e.ruta_relativa == "docs/backlog"));
 
     let p_tdd = obtener_plantilla(Metodologia::Tdd);
     let elems_tdd = p_tdd.generar_elementos("test-tdd");
-    assert!(elems_tdd.iter().any(|e| e.ruta_relativa.starts_with("tests")));
+    assert!(elems_tdd
+        .iter()
+        .any(|e| e.ruta_relativa.starts_with("tests")));
 
     let p_min = obtener_plantilla(Metodologia::Minimal);
     let elems_min = p_min.generar_elementos("test-min");
@@ -74,7 +82,9 @@ fn test_pipeline_dry_run() {
 
     pipeline
         .agregar_paso("Validar", |ctx| {
-            validar_nombre_proyecto(&ctx.config.nombre).map(|_| ()).map_err(Into::into)
+            validar_nombre_proyecto(&ctx.config.nombre)
+                .map(|_| ())
+                .map_err(Into::into)
         })
         .agregar_paso("Generar", |ctx| {
             let plantilla = obtener_plantilla(ctx.config.metodologia);

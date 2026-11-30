@@ -1,13 +1,13 @@
 # stibios-rust 🦀
 
-[![Rust](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](https://www.rust-lang.org/)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-8%20passed-brightgreen.svg)]()
+[![Rust](https://img.shields.io/badge/rust-1.74%2B-orange.svg)](https://www.rust-lang.org/)
+[![CI](https://github.com/Estivbi/stibios-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/Estivbi/stibios-rust/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licencia)
 
 Dos herramientas de línea de comandos en **Rust** construidas de principio a fin siguiendo el programa completo de **[aprenderust.dev](https://aprenderust.dev/hola-mundo)** (Hitos 1 al 7, Lecciones 1 a 26):
 
 1. **`agent-replay`**: Reproductor interactivo de sesiones de agentes de IA en el terminal (TUI interactiva con Ratatui + modo CLI directo, filtros funcionales por herramienta, inspector de eventos y métricas de rendimiento).
-2. **`stibios-init`**: Generador CLI de scaffolding para proyectos con metodología SDD (Spec-Driven Development), TDD y agentes autónomos, validación estricta sin copias (`&str`) y pipeline desacoplado con closures.
+2. **`stibios-init`**: el **instalador de [stibios-kit](https://github.com/Estivbi/stibios-kit)**. Crea la estructura de un proyecto SDD/TDD y delega en los scripts del kit la configuración, los agentes, los comandos y el MCP, de modo que el kit es la única fuente de verdad.
 
 ---
 
@@ -21,7 +21,7 @@ Dos herramientas de línea de comandos en **Rust** construidas de principio a fi
 | **4** | **13-16** | Colecciones (`Vec<T>`, `HashMap<K, V>`), `String`, manejo de errores con `Result<T, E>` y operador `?`. | Agrupación y métricas en `HashMap`, lector de sesiones JSON con `ErrorLector` personalizado. | Generación de archivos y carpetas con `std::fs` y propagación de errores con `ErrorInit`. | ✅ Hecho |
 | **5** | **17-20** | Genéricos, *traits*, métodos por defecto, polimorfismo y modularización (`mod`). | Desacoplamiento en módulos (`modelo`, `lector`, `filtro`, `vista`). | `trait GeneradorPlantilla` implementado por `PlantillaSdd`, `PlantillaTdd` y `PlantillaMinimal`. | ✅ Hecho |
 | **6** | **21-23** | *Closures*, iteradores avanzados (`filter`, `map`, `fold`) y *smart pointers* (`Box<dyn Trait>`). | Filtros funcionales de orden superior (`filtrar_eventos<F>`), cálculo acumulado con iteradores. | `Pipeline` de ejecución desacoplado con closures dinámicos `Box<dyn Fn>`. | ✅ Hecho |
-| **7** | **24-26** | Ecosistema productivo, CLI con `clap`, TUI con `ratatui` + `crossterm`, y tests unitarios y de integración. | Interfaz TUI completa interactiva + modo CLI plano con `--no-tui` y flags de filtrado. | CLI con subcomandos `new`, `list`, `check` y suite completa con `cargo test`. | ✅ Hecho |
+| **7** | **24-26** | Ecosistema productivo, CLI con `clap`, TUI con `ratatui` + `crossterm`, y tests unitarios y de integración. | Interfaz TUI completa interactiva + modo CLI plano con `--no-tui` y flags de filtrado. | CLI con subcomandos `new`, `install`, `doctor`, `list` que delegan en stibios-kit, y suite con `cargo test`. | ✅ Hecho |
 
 ---
 
@@ -46,7 +46,7 @@ stibios-init --help
 git clone https://github.com/Estivbi/stibios-rust.git
 cd stibios-rust
 
-# Ejecutar todos los tests (8 tests pasan)
+# Ejecutar todos los tests
 cargo test
 ```
 
@@ -98,31 +98,38 @@ cargo run -p agent-replay -- --no-tui --solo-errores
 
 ---
 
-### 2. Probar `stibios-init`
+### 2. Usar `stibios-init` con stibios-kit
+
+`stibios-init` no copia plantillas del kit: localiza el kit y ejecuta su `install.sh` / `doctor.sh`.
+Requiere `bash` y `git` (en Windows, usa WSL). El kit se busca, por orden, en `--kit <ruta>`, en la
+variable `STIBIOS_KIT` o en una caché local (`~/.cache/stibios/kit-<ref>`), clonándolo si falta.
 
 ```bash
-# Ver plantillas y metodologías disponibles
-cargo run -p stibios-init -- list
+# Proyecto nuevo: crea carpetas (docs/specs, docs/backlog, tests) e instala el kit
+stibios-init new mi-proyecto --modulos ui,seguridad,devops
 
-# Simular la creación de un nuevo proyecto SDD (sin escribir en disco)
-cargo run -p stibios-init -- new mi-agente --dry-run
+# Proyecto que ya existe: instala o actualiza el kit (alias: sync)
+stibios-init install ~/proyectos/mi-proyecto
 
-# Crear un proyecto con metodología TDD
-cargo run -p stibios-init -- new mi-agente-tdd --metodologia tdd
+# Comprobar la instalación (alias: check); sale con error si algo falla
+stibios-init doctor ~/proyectos/mi-proyecto
 
-# Comprobar si el directorio actual cumple con la estructura Stibios
-cargo run -p stibios-init -- check .
+# Otras opciones
+stibios-init new demo --dry-run                  # simula sin escribir
+stibios-init new demo --sin-kit                  # solo las carpetas, sin kit
+stibios-init new demo --kit ~/src/stibios-kit    # usa un kit ya descargado
+stibios-init new demo --kit-ref v0.1.0           # fija una versión del kit
+stibios-init list                                # metodologías disponibles
 ```
 
 ---
 
 ## 🧪 Pruebas Automatizadas
 
-El proyecto incluye tests unitarios y de integración para cada componente:
+El CI ejecuta `cargo fmt`, `clippy`, los tests, una compilación con la versión mínima de Rust y una prueba de integración que instala el kit real y le pasa `doctor.sh`.
 
 ```bash
-$ cargo test
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+$ cargo test --all
 ```
 
 ---
@@ -130,4 +137,11 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ## 👩‍💻 Autora
 
 Desarrollado con ❤️ por **Carolina** ([@Estivbi](https://github.com/Estivbi)) como proyecto integrador y pedagógico de aprendizaje de Rust.
-Licencia dual MIT / Apache-2.0.
+
+## Licencia
+
+Doble licencia, a tu elección: [MIT](LICENSE-MIT) o [Apache-2.0](LICENSE-APACHE).
+
+## Relación con stibios-kit
+
+[stibios-kit](https://github.com/Estivbi/stibios-kit) define la base (flujo SDD/TDD, agentes, comandos, MCP). Este repo aporta su instalador multiplataforma; los cambios en la base se hacen en el kit.
