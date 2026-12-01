@@ -5,7 +5,7 @@ members = ["agent-replay", "stibios-init"]
 [workspace.package]
 version = "0.2.0"
 edition = "2021"
-rust-version = "1.74"
+rust-version = "1.88"
 authors = ["Carolina <carolinarb1994@gmail.com>"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Estivbi/stibios-rust"
