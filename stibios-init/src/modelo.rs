@@ -6,7 +6,7 @@
 use std::fmt;
 use std::path::PathBuf;
 
-pub const VERSION_STIBIOS_INIT: &str = "0.2.0";
+pub const VERSION_STIBIOS_INIT: &str = env!("CARGO_PKG_VERSION");
 
 /// Lección 10: Enum para representar el tipo de nodo en el sistema de archivos
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
