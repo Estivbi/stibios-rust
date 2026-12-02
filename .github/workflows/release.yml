@@ -5,6 +5,10 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # En las PRs que tocan este archivo solo se compila y empaqueta (sin publicar),
+  # para comprobar el workflow sin necesidad de crear un tag.
+  pull_request:
+    paths: [".github/workflows/release.yml"]
 
 permissions:
   contents: read
@@ -27,6 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Comprobar que el tag coincide con la versión de Cargo.toml
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
@@ -38,7 +43,7 @@ jobs:
       - name: Empaquetar
         shell: bash
         run: |
-          nombre="stibios-rust-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          nombre="stibios-rust-${GITHUB_REF_NAME//\//-}-${{ matrix.target }}"
           mkdir "$nombre"
           exe=""; [ "${{ matrix.os }}" = windows-latest ] && exe=".exe"
           cp "target/release/stibios-init$exe" "target/release/agent-replay$exe" LICENSE-MIT LICENSE-APACHE README.md "$nombre/"
@@ -53,6 +58,7 @@ jobs:
             stibios-rust-*.sha256
 
   publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: construir
     runs-on: ubuntu-latest
     permissions:
