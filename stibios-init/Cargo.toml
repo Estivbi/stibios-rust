@@ -5,7 +5,9 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "CLI scaffolding para proyectos con metodología SDD/TDD y agentes - Curso aprenderust.dev Hitos 1-7"
+description = "Installer for stibios-kit: scaffolds SDD/TDD projects and sets up Claude Code agents, commands and MCP"
+keywords = ["scaffolding", "sdd", "tdd", "ai-agents", "claude-code"]
+categories = ["command-line-utilities", "development-tools"]
 repository.workspace = true
 
 [dependencies]

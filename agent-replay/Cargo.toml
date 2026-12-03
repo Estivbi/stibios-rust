@@ -5,7 +5,9 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Reproductor interactivo de sesiones de agentes de IA en terminal (TUI + CLI) - Curso aprenderust.dev Hitos 1-7"
+description = "Terminal replayer for AI agent sessions: interactive TUI, plain CLI mode, filters and per-tool timing metrics"
+keywords = ["ai-agents", "tui", "cli", "replay", "observability"]
+categories = ["command-line-utilities", "development-tools"]
 repository.workspace = true
 
 [dependencies]

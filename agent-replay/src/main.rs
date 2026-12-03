@@ -15,7 +15,7 @@ use std::path::PathBuf;
 #[derive(Parser, Debug)]
 #[command(name = "agent-replay")]
 #[command(author = "Carolina <carolinarb1994@gmail.com>")]
-#[command(version = "0.2.0")]
+#[command(version)]
 #[command(about = "Reproductor interactivo de sesiones de agentes de IA en el terminal", long_about = None)]
 struct Cli {
     /// Ruta a un archivo JSON con la sesión grabada

@@ -1,0 +1,16 @@
+name: Propuesta / Feature request
+description: Una mejora o funcionalidad nueva / An improvement or new feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema quieres resolver / What problem do you want to solve
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propones / What do you propose
+    validations:
+      required: true

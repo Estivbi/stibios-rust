@@ -1,0 +1,38 @@
+name: Error / Bug
+description: Algo no funciona como dice la documentación / Something does not work as documented
+labels: [bug]
+body:
+  - type: dropdown
+    id: herramienta
+    attributes:
+      label: Herramienta / Tool
+      options: [stibios-init, agent-replay]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión / Version
+      description: "Salida de `stibios-init --version` o `agent-replay --version`"
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema / OS
+      options: [macOS, Linux, Windows (WSL), Windows (nativo / native)]
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué ha pasado y qué esperabas / What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+      description: Comando exacto y salida. No pegues secretos ni tokens / Exact command and output. Do not paste secrets or tokens.
+    validations:
+      required: true

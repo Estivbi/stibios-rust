@@ -1,5 +1,7 @@
 # stibios-rust 🦀
 
+**Español** · [English](README.en.md)
+
 [![Rust](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 [![CI](https://github.com/Estivbi/stibios-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/Estivbi/stibios-rust/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licencia)
@@ -31,8 +33,8 @@ Dos herramientas de línea de comandos en **Rust** construidas de principio a fi
 
 ```bash
 # Instalar los binarios directamente desde GitHub:
-cargo install --git https://github.com/Estivbi/stibios-rust agent-replay
-cargo install --git https://github.com/Estivbi/stibios-rust stibios-init
+cargo install --locked --git https://github.com/Estivbi/stibios-rust agent-replay
+cargo install --locked --git https://github.com/Estivbi/stibios-rust stibios-init
 
 # Ejecutar en tu terminal:
 agent-replay
