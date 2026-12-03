@@ -29,6 +29,10 @@ Dos herramientas de línea de comandos en **Rust** construidas de principio a fi
 
 ## ⚡ Instalación y Ejecución Rápida
 
+### Opción 0: Binarios precompilados
+
+Descarga el archivo de tu sistema (Linux, macOS Apple Silicon o Windows) desde la [página de Releases](https://github.com/Estivbi/stibios-rust/releases), comprueba su `.sha256` y copia `stibios-init` y `agent-replay` a un directorio de tu `PATH`.
+
 ### Opción 1: Instalar directamente con Cargo (en cualquier máquina con Rust)
 
 ```bash
