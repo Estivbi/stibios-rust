@@ -38,8 +38,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build -p stibios-init
-      - name: Crear un proyecto y pasar doctor.sh
+      - name: Kit fijado por defecto (el que recibe quien instala)
         run: |
           cd "$RUNNER_TEMP"
-          "$GITHUB_WORKSPACE/target/debug/stibios-init" new demo --kit-ref main
-          "$GITHUB_WORKSPACE/target/debug/stibios-init" doctor demo --kit-ref main
+          "$GITHUB_WORKSPACE/target/debug/stibios-init" new demo-fijo
+          "$GITHUB_WORKSPACE/target/debug/stibios-init" doctor demo-fijo
+      - name: Última versión del kit (main)
+        run: |
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/target/debug/stibios-init" new demo-main --kit-ref main
+          "$GITHUB_WORKSPACE/target/debug/stibios-init" doctor demo-main --kit-ref main

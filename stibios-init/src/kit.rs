@@ -10,9 +10,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 pub const KIT_REPO_URL: &str = "https://github.com/Estivbi/stibios-kit.git";
-/// Referencia (rama o tag) del kit que se clona si no se indica otra.
-/// Cuando el kit publique un tag estable, conviene fijarlo aquí.
-pub const KIT_REF_POR_DEFECTO: &str = "main";
+/// Versión (tag) del kit que se clona si no se indica otra. Fijarla evita que un
+/// cambio posterior en `main` del kit altere lo que instala esta versión de stibios-init.
+/// Con `--kit-ref main` se usa siempre la última.
+pub const KIT_REF_POR_DEFECTO: &str = "v0.1.0";
 pub const VARIABLE_ENTORNO_KIT: &str = "STIBIOS_KIT";
 
 #[derive(Debug, Clone)]

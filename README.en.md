@@ -48,7 +48,7 @@ stibios-init doctor ~/projects/my-project
 stibios-init new demo --dry-run                  # simulate, write nothing
 stibios-init new demo --sin-kit                  # folders only, no kit
 stibios-init new demo --kit ~/src/stibios-kit    # use an already downloaded kit
-stibios-init new demo --kit-ref v0.1.0           # pin a kit version
+stibios-init new demo --kit-ref v0.1.0           # another kit version (default v0.1.0; "main" = latest)
 stibios-init list                                # available methodologies
 ```
 
