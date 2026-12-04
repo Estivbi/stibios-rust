@@ -12,6 +12,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Cambiado
 - `stibios-init` descarga por defecto la versión fija `v0.1.0` del kit (antes, `main`). Con `--kit-ref main` se usa la última.
+- La caché de una rama del kit (por ejemplo `--kit-ref main`) se actualiza en cada uso; la de una versión fija (`vX.Y.Z`) se reutiliza tal cual.
+- Con `--kit` o `STIBIOS_KIT`, `stibios-init` avisa si la versión del kit no es la que tiene probada.
+- En la CI, la prueba contra `main` del kit solo avisa y no bloquea las PRs.
 - Versión mínima de Rust: 1.88 (`rust-version`).
 - `stibios-init` ya no duplica la configuración, los agentes ni los comandos del kit.
 - La versión que muestran `--version` y `list` sale de `Cargo.toml`.

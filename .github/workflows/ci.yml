@@ -43,7 +43,10 @@ jobs:
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE/target/debug/stibios-init" new demo-fijo
           "$GITHUB_WORKSPACE/target/debug/stibios-init" doctor demo-fijo
-      - name: Última versión del kit (main)
+      # Aviso temprano: si `main` del kit rompe el instalador, se ve aquí antes de publicar
+      # una versión nueva del kit, pero no bloquea las PRs de este repo.
+      - name: Última versión del kit (main, solo aviso)
+        continue-on-error: true
         run: |
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE/target/debug/stibios-init" new demo-main --kit-ref main
