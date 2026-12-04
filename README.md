@@ -109,6 +109,8 @@ cargo run -p agent-replay -- --no-tui --solo-errores
 `stibios-init` no copia plantillas del kit: localiza el kit y ejecuta su `install.sh` / `doctor.sh`.
 Requiere `bash` y `git` (en Windows, usa WSL). El kit se busca, por orden, en `--kit <ruta>`, en la
 variable `STIBIOS_KIT` o en una caché local (`~/.cache/stibios/kit-<ref>`), clonándolo si falta.
+Por defecto usa la versión del kit con la que se probó (`v0.1.0`); la caché de una rama como `main` se
+actualiza en cada uso, y con `--kit` avisa si el kit es de otra versión.
 
 ```bash
 # Proyecto nuevo: crea carpetas (docs/specs, docs/backlog, tests) e instala el kit

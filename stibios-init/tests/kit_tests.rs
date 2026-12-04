@@ -5,7 +5,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use stibios_init::kit::{
-    argumentos_install, ejecutar_script, resolver_kit, validar_referencia, OpcionesKit,
+    actualizar_cache, argumentos_install, aviso_version, ejecutar_script, es_version_fija,
+    resolver_kit, validar_referencia, version_del_kit, OpcionesKit, KIT_REF_POR_DEFECTO,
 };
 use stibios_init::ErrorInit;
 
@@ -103,4 +104,75 @@ fn un_script_que_falla_se_propaga_con_su_codigo() {
         }
         otro => panic!("se esperaba ScriptFallo, salió {otro:?}"),
     }
+}
+
+#[test]
+fn distingue_versiones_fijas_de_ramas() {
+    assert!(es_version_fija("v0.1.0"));
+    assert!(es_version_fija("v12.3.45"));
+    assert!(!es_version_fija("main"));
+    assert!(!es_version_fija("0.1.0"));
+    assert!(!es_version_fija("v0.1"));
+    assert!(!es_version_fija("v0.1.x"));
+    assert!(!es_version_fija("v0..1"));
+    assert!(es_version_fija(KIT_REF_POR_DEFECTO));
+}
+
+#[test]
+fn avisa_si_la_version_del_kit_no_es_la_probada() {
+    let kit = kit_falso("version", "exit 0\n");
+    assert_eq!(version_del_kit(&kit), None);
+    assert_eq!(aviso_version(&kit), None, "sin VERSION no se avisa");
+
+    let esperada = KIT_REF_POR_DEFECTO.trim_start_matches('v');
+    fs::write(kit.join("VERSION"), format!("{esperada}\n")).unwrap();
+    assert_eq!(version_del_kit(&kit).as_deref(), Some(esperada));
+    assert_eq!(aviso_version(&kit), None);
+
+    fs::write(kit.join("VERSION"), "99.0.0\n").unwrap();
+    let aviso = aviso_version(&kit).expect("debería avisar");
+    assert!(aviso.contains("99.0.0") && aviso.contains(esperada));
+}
+
+fn git(dir: &Path, args: &[&str]) {
+    let ok = Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args(["-c", "user.name=test", "-c", "user.email=test@example.com"])
+        .args(args)
+        .status()
+        .unwrap()
+        .success();
+    assert!(ok, "git {args:?} falló");
+}
+
+#[test]
+fn la_cache_de_una_rama_se_actualiza() {
+    if Command::new("git").arg("--version").output().is_err() {
+        return;
+    }
+    let base = std::env::temp_dir().join(format!("stibios-cache-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    let origen = base.join("origen");
+    let cache = base.join("cache");
+    fs::create_dir_all(&origen).unwrap();
+    git(&origen, &["init", "--quiet", "--initial-branch=main"]);
+    fs::write(origen.join("VERSION"), "0.1.0\n").unwrap();
+    git(&origen, &["add", "."]);
+    git(&origen, &["commit", "--quiet", "-m", "uno"]);
+
+    let url = format!("file://{}", origen.display());
+    git(
+        &base,
+        &[
+            "clone", "--quiet", "--depth", "1", "--branch", "main", &url, "cache",
+        ],
+    );
+
+    fs::write(origen.join("VERSION"), "0.2.0\n").unwrap();
+    git(&origen, &["commit", "--quiet", "-am", "dos"]);
+
+    actualizar_cache(&cache, "main");
+    assert_eq!(version_del_kit(&cache).as_deref(), Some("0.2.0"));
+    let _ = fs::remove_dir_all(&base);
 }

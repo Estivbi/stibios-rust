@@ -58,6 +58,64 @@ fn es_kit(dir: &Path) -> bool {
     dir.join("scripts").join("install.sh").is_file()
 }
 
+/// `true` si la referencia es una versión publicada (`vX.Y.Z`), que no cambia una vez
+/// creada. Las ramas como `main` sí cambian y su caché hay que actualizarla.
+pub fn es_version_fija(referencia: &str) -> bool {
+    let Some(resto) = referencia.strip_prefix('v') else {
+        return false;
+    };
+    let partes: Vec<&str> = resto.split('.').collect();
+    partes.len() == 3
+        && partes
+            .iter()
+            .all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// Versión de un kit según su archivo `VERSION` (por ejemplo `0.1.0`).
+pub fn version_del_kit(dir: &Path) -> Option<String> {
+    let texto = std::fs::read_to_string(dir.join("VERSION")).ok()?;
+    let version = texto.trim();
+    (!version.is_empty()).then(|| version.to_string())
+}
+
+/// Aviso si el kit de `dir` no es la versión con la que se probó esta versión de
+/// stibios-init (`KIT_REF_POR_DEFECTO`). Devuelve `None` si coinciden o no se sabe.
+pub fn aviso_version(dir: &Path) -> Option<String> {
+    let esperada = KIT_REF_POR_DEFECTO.trim_start_matches('v');
+    let encontrada = version_del_kit(dir)?;
+    (encontrada != esperada).then(|| {
+        format!(
+            "el kit de '{}' es la versión {encontrada}, pero esta versión de stibios-init \
+             se probó con la {esperada}; si algo falla, usa --kit-ref {KIT_REF_POR_DEFECTO}",
+            dir.display()
+        )
+    })
+}
+
+/// Trae la última versión de una rama a su caché. Si falla (por ejemplo, sin red),
+/// avisa y se sigue con lo que ya hay.
+pub fn actualizar_cache(destino: &Path, referencia: &str) {
+    let ok = Command::new("git")
+        .arg("-C")
+        .arg(destino)
+        .args([
+            "fetch", "--quiet", "--depth", "1", "origin", "--", referencia,
+        ])
+        .status()
+        .is_ok_and(|e| e.success())
+        && Command::new("git")
+            .arg("-C")
+            .arg(destino)
+            .args(["reset", "--quiet", "--hard", "FETCH_HEAD"])
+            .status()
+            .is_ok_and(|e| e.success());
+    if !ok {
+        eprintln!(
+            "  aviso: no se pudo actualizar la caché de stibios-kit ({referencia}); se usa la copia local"
+        );
+    }
+}
+
 /// Carpeta de caché donde se clona una referencia del kit.
 pub fn directorio_cache(referencia: &str) -> Option<PathBuf> {
     let base = std::env::var_os("XDG_CACHE_HOME")
@@ -86,6 +144,8 @@ pub fn comprobar_requisitos() -> Result<(), ErrorInit> {
 }
 
 /// Localiza el kit: `--kit`, luego `STIBIOS_KIT`, luego la caché (clonándolo si falta).
+/// La caché de una versión fija (`vX.Y.Z`) se reutiliza tal cual; la de una rama se
+/// actualiza en cada uso.
 pub fn resolver_kit(opciones: &OpcionesKit) -> Result<PathBuf, ErrorInit> {
     let explicita = opciones
         .ruta
@@ -93,6 +153,9 @@ pub fn resolver_kit(opciones: &OpcionesKit) -> Result<PathBuf, ErrorInit> {
         .or_else(|| std::env::var_os(VARIABLE_ENTORNO_KIT).map(PathBuf::from));
     if let Some(ruta) = explicita {
         return if es_kit(&ruta) {
+            if let Some(aviso) = aviso_version(&ruta) {
+                eprintln!("  aviso: {aviso}");
+            }
             Ok(ruta)
         } else {
             Err(ErrorInit::Kit(format!(
@@ -107,6 +170,10 @@ pub fn resolver_kit(opciones: &OpcionesKit) -> Result<PathBuf, ErrorInit> {
         ErrorInit::Kit("no se pudo determinar la carpeta de caché; usa --kit <ruta>".into())
     })?;
     if es_kit(&destino) {
+        if !es_version_fija(&opciones.referencia) {
+            comprobar_requisitos()?;
+            actualizar_cache(&destino, &opciones.referencia);
+        }
         return Ok(destino);
     }
 

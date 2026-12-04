@@ -32,7 +32,7 @@ cargo test --all
 
 ## `stibios-init`
 
-`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing.
+`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.1.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
 
 ```bash
 # New project: creates folders (docs/specs, docs/backlog, tests) and installs the kit
