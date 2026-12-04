@@ -33,6 +33,16 @@ fn referencias_peligrosas_se_rechazan() {
 }
 
 #[test]
+fn la_referencia_por_defecto_es_un_tag_valido() {
+    use stibios_init::kit::KIT_REF_POR_DEFECTO;
+    assert!(validar_referencia(KIT_REF_POR_DEFECTO).is_ok());
+    assert!(
+        KIT_REF_POR_DEFECTO.starts_with('v'),
+        "debe ser un tag vX.Y.Z, no una rama"
+    );
+}
+
+#[test]
 fn kit_explicito_sin_install_sh_da_error() {
     let vacio = std::env::temp_dir().join(format!("stibios-no-kit-{}", std::process::id()));
     fs::create_dir_all(&vacio).unwrap();

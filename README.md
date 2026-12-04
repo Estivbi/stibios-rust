@@ -124,7 +124,7 @@ stibios-init doctor ~/proyectos/mi-proyecto
 stibios-init new demo --dry-run                  # simula sin escribir
 stibios-init new demo --sin-kit                  # solo las carpetas, sin kit
 stibios-init new demo --kit ~/src/stibios-kit    # usa un kit ya descargado
-stibios-init new demo --kit-ref v0.1.0           # fija una versión del kit
+stibios-init new demo --kit-ref v0.1.0           # otra versión del kit (por defecto v0.1.0; "main" = la última)
 stibios-init list                                # metodologías disponibles
 ```
 
