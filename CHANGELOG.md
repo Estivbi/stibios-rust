@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-04
+
+Primera versión pública de `agent-replay` y `stibios-init`. Probada con [stibios-kit v0.1.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.1.0).
+
 ### Añadido
 - `stibios-init` instala [stibios-kit](https://github.com/Estivbi/stibios-kit): subcomandos `new`, `install` (`sync`), `doctor` (`check`) y `list`, y opciones `--modulos`, `--sin-kit`, `--kit`, `--kit-ref` y `--kit-url`.
 - CI con `fmt`, `clippy`, tests, versión mínima de Rust e integración con el kit real.
@@ -19,7 +23,5 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `stibios-init` ya no duplica la configuración, los agentes ni los comandos del kit.
 - La versión que muestran `--version` y `list` sale de `Cargo.toml`.
 
-## [0.2.0]
-
-Primera versión pública de `agent-replay` y `stibios-init`.
-
+[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.2.0
