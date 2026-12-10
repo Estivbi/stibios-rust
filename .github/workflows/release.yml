@@ -68,10 +68,16 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Crear la release
+      # Si la release ya existe (creada desde la web de GitHub junto con el tag), solo
+      # se le adjuntan los binarios y se respetan sus notas; si no, se crea.
+      - name: Crear la release o adjuntar los binarios
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          previa=""; case "$GITHUB_REF_NAME" in *-*) previa="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
-            --title "$GITHUB_REF_NAME" --generate-notes $previa
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            previa=""; case "$GITHUB_REF_NAME" in *-*) previa="--prerelease" ;; esac
+            gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" --generate-notes $previa
+          fi
