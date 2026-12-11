@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Sin publicar]
 
 ### Cambiado
+- La CI fija la versión mínima de Rust con `toolchain: 1.88.0`, para que Dependabot no la cambie.
 - `agent-replay` usa `ratatui` 0.30 y `crossterm` 0.29.
 - El workflow de release adjunta los binarios a la release si ya existe (por ejemplo, creada desde la web de GitHub junto con el tag) en vez de fallar.
 
