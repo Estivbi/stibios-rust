@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Sin publicar]
 
 ### Cambiado
+- `agent-replay` usa `ratatui` 0.30 y `crossterm` 0.29.
 - El workflow de release adjunta los binarios a la release si ya existe (por ejemplo, creada desde la web de GitHub junto con el tag) en vez de fallar.
 
 ## [0.2.0] - 2026-12-04
