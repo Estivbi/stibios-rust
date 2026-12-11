@@ -49,7 +49,7 @@ jobs:
           cp "target/release/stibios-init$exe" "target/release/agent-replay$exe" LICENSE-MIT LICENSE-APACHE README.md "$nombre/"
           if [ "${{ matrix.ext }}" = zip ]; then 7z a "$nombre.zip" "$nombre" >/dev/null; else tar czf "$nombre.tar.gz" "$nombre"; fi
           if command -v sha256sum >/dev/null; then sha256sum "$nombre.${{ matrix.ext }}" > "$nombre.${{ matrix.ext }}.sha256"; else shasum -a 256 "$nombre.${{ matrix.ext }}" > "$nombre.${{ matrix.ext }}.sha256"; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
           path: |
