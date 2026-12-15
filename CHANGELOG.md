@@ -4,10 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-15
+
+Probada con [stibios-kit v0.2.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.2.0).
+
 ### Cambiado
 - `stibios-init` descarga por defecto [stibios-kit v0.2.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.2.0) (antes, `v0.1.0`). Para seguir con la anterior: `--kit-ref v0.1.0`.
 - La CI fija la versión mínima de Rust con `toolchain: 1.88.0`, para que Dependabot no la cambie.
 - `agent-replay` usa `ratatui` 0.30 y `crossterm` 0.29.
+- La descripción de la metodología SDD (`Metodologia::descripcion`) habla de un agente por ticket con verificadores, como el kit v0.2.0, en vez de "agentes especializados".
 - El workflow de release adjunta los binarios a la release si ya existe (por ejemplo, creada desde la web de GitHub junto con el tag) en vez de fallar.
 
 ## [0.2.0] - 2026-12-04
@@ -29,5 +34,6 @@ Primera versión pública de `agent-replay` y `stibios-init`. Probada con [stibi
 - `stibios-init` ya no duplica la configuración, los agentes ni los comandos del kit.
 - La versión que muestran `--version` y `list` sale de `Cargo.toml`.
 
-[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.2.0...HEAD
+[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.2.0
