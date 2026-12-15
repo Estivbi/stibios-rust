@@ -13,7 +13,7 @@ pub const KIT_REPO_URL: &str = "https://github.com/Estivbi/stibios-kit.git";
 /// Versión (tag) del kit que se clona si no se indica otra. Fijarla evita que un
 /// cambio posterior en `main` del kit altere lo que instala esta versión de stibios-init.
 /// Con `--kit-ref main` se usa siempre la última.
-pub const KIT_REF_POR_DEFECTO: &str = "v0.1.0";
+pub const KIT_REF_POR_DEFECTO: &str = "v0.2.0";
 pub const VARIABLE_ENTORNO_KIT: &str = "STIBIOS_KIT";
 
 #[derive(Debug, Clone)]
