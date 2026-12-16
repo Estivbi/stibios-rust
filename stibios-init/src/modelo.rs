@@ -45,7 +45,7 @@ impl Metodologia {
     pub fn descripcion(&self) -> &'static str {
         match self {
             Metodologia::Sdd => {
-                "Spec-Driven Development: Especificaciones formales + agentes especializados"
+                "Spec-Driven Development: especificaciones formales + un agente por ticket con verificadores"
             }
             Metodologia::Tdd => {
                 "Test-Driven Development: Enfoque riguroso 'tests primero' con suite completa"
