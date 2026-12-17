@@ -13,7 +13,7 @@ Dos herramientas de línea de comandos en **Rust** construidas de principio a fi
 
 ---
 
-## 🗺️ Mapa de Hitos y Conceptos del Curso
+## 🗺️ Mapa de hitos y conceptos del curso
 
 | Hito | Lecciones | Conceptos Clave en Rust | Implementación en `agent-replay` | Implementación en `stibios-init` | Estado |
 |:---:|---|---|---|---|:---:|
@@ -27,25 +27,25 @@ Dos herramientas de línea de comandos en **Rust** construidas de principio a fi
 
 ---
 
-## ⚡ Instalación y Ejecución Rápida
+## ⚡ Instalación y ejecución rápida
 
-### Opción 0: Binarios precompilados
+### Opción 1: Binarios precompilados
 
 Descarga el archivo de tu sistema (Linux, macOS Apple Silicon o Windows) desde la [página de Releases](https://github.com/Estivbi/stibios-rust/releases), comprueba su `.sha256` y copia `stibios-init` y `agent-replay` a un directorio de tu `PATH`.
 
-### Opción 1: Instalar directamente con Cargo (en cualquier máquina con Rust)
+### Opción 2: Instalar directamente con Cargo (en cualquier máquina con Rust)
 
 ```bash
 # Instalar los binarios directamente desde GitHub:
-cargo install --locked --git https://github.com/Estivbi/stibios-rust agent-replay
-cargo install --locked --git https://github.com/Estivbi/stibios-rust stibios-init
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 agent-replay
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 stibios-init
 
 # Ejecutar en tu terminal:
 agent-replay
 stibios-init --help
 ```
 
-### Opción 2: Clonar y compilar localmente
+### Opción 3: Clonar y compilar localmente
 
 ```bash
 # Clonar el repositorio
@@ -70,7 +70,7 @@ cargo run -p agent-replay -- --no-tui --filtro-herramienta bash
 cargo run -p agent-replay -- --no-tui --solo-errores
 ```
 
-#### Salida en Modo CLI:
+#### Salida en modo CLI
 ```text
 ======================================================================
   AGENT-REPLAY · Reproductor de Sesión de Agente
@@ -132,7 +132,7 @@ stibios-init list                                # metodologías disponibles
 
 ---
 
-## 🧪 Pruebas Automatizadas
+## 🧪 Pruebas automatizadas
 
 El CI ejecuta `cargo fmt`, `clippy`, los tests, una compilación con la versión mínima de Rust y una prueba de integración que instala el kit real y le pasa `doctor.sh`.
 

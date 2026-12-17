@@ -17,7 +17,7 @@ use stibios_init::{
 
 #[derive(Parser, Debug)]
 #[command(name = "stibios-init")]
-#[command(author = "Carolina <carolinarb1994@gmail.com>")]
+#[command(author = "Carolina Rodriguez Barcena <94956228+Estivbi@users.noreply.github.com>")]
 #[command(version = VERSION_STIBIOS_INIT)]
 #[command(about = "Instalador de stibios-kit: proyectos con SDD/TDD y agentes de IA", long_about = None)]
 struct Cli {

@@ -5,8 +5,8 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Installer for stibios-kit: scaffolds SDD/TDD projects and sets up Claude Code agents, commands and MCP"
-keywords = ["scaffolding", "sdd", "tdd", "ai-agents", "claude-code"]
+description = "Installer for stibios-kit: scaffolds SDD/TDD projects and sets up AGENTS.md, skills, verifier agents and MCP for Claude Code, Codex and Antigravity"
+keywords = ["scaffolding", "sdd", "tdd", "ai-agents", "agents-md"]
 categories = ["command-line-utilities", "development-tools"]
 repository.workspace = true
 

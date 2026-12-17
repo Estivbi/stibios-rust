@@ -14,7 +14,7 @@ use std::path::PathBuf;
 /// CLI para reproducir y analizar sesiones de agentes autónomos
 #[derive(Parser, Debug)]
 #[command(name = "agent-replay")]
-#[command(author = "Carolina <carolinarb1994@gmail.com>")]
+#[command(author = "Carolina Rodriguez Barcena <94956228+Estivbi@users.noreply.github.com>")]
 #[command(version)]
 #[command(about = "Reproductor interactivo de sesiones de agentes de IA en el terminal", long_about = None)]
 struct Cli {

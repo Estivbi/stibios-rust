@@ -4,9 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-17
+
+Probada con [stibios-kit v0.3.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.3.0).
+
 ### Cambiado
 - `stibios-init` descarga por defecto [stibios-kit v0.3.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.3.0) (antes, `v0.2.0`), compatible con Claude Code, Codex y Antigravity (skills en `.agents/skills/`). Para seguir con la anterior: `--kit-ref v0.2.0`.
 - Los README describen el kit como base para varias herramientas de IA, no solo Claude Code.
+- La descripción de `stibios-init` en `Cargo.toml` habla de `AGENTS.md`, skills y verificadores para Claude Code, Codex y Antigravity, en vez de "comandos" de Claude Code.
+- El autor de los binarios y de `Cargo.toml` usa la dirección noreply de GitHub.
+- README: títulos en el estilo del español, opciones de instalación numeradas desde 1 y `cargo install` fijado a `--tag v0.4.0`.
 
 ## [0.3.0] - 2026-12-15
 
@@ -38,6 +45,7 @@ Primera versión pública de `agent-replay` y `stibios-init`. Probada con [stibi
 - `stibios-init` ya no duplica la configuración, los agentes ni los comandos del kit.
 - La versión que muestran `--version` y `list` sale de `Cargo.toml`.
 
-[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.3.0...HEAD
+[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Estivbi/stibios-rust/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.2.0

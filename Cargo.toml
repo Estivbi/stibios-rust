@@ -3,10 +3,10 @@ resolver = "2"
 members = ["agent-replay", "stibios-init"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.88"
-authors = ["Carolina <carolinarb1994@gmail.com>"]
+authors = ["Carolina Rodriguez Barcena <94956228+Estivbi@users.noreply.github.com>"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Estivbi/stibios-rust"
 homepage = "https://github.com/Estivbi/stibios-rust"
