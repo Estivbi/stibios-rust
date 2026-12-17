@@ -9,7 +9,7 @@
 Dos herramientas de línea de comandos en **Rust** construidas de principio a fin siguiendo el programa completo de **[aprenderust.dev](https://aprenderust.dev/hola-mundo)** (Hitos 1 al 7, Lecciones 1 a 26):
 
 1. **`agent-replay`**: Reproductor interactivo de sesiones de agentes de IA en el terminal (TUI interactiva con Ratatui + modo CLI directo, filtros funcionales por herramienta, inspector de eventos y métricas de rendimiento).
-2. **`stibios-init`**: el **instalador de [stibios-kit](https://github.com/Estivbi/stibios-kit)**. Crea la estructura de un proyecto SDD/TDD y delega en los scripts del kit la configuración, los agentes, los comandos y el MCP, de modo que el kit es la única fuente de verdad.
+2. **`stibios-init`**: el **instalador de [stibios-kit](https://github.com/Estivbi/stibios-kit)**. Crea la estructura de un proyecto SDD/TDD y delega en los scripts del kit la configuración, los agentes, las skills y el MCP para Claude Code, Codex, Antigravity u otra herramienta que lea `AGENTS.md`, de modo que el kit es la única fuente de verdad.
 
 ---
 
@@ -109,7 +109,7 @@ cargo run -p agent-replay -- --no-tui --solo-errores
 `stibios-init` no copia plantillas del kit: localiza el kit y ejecuta su `install.sh` / `doctor.sh`.
 Requiere `bash` y `git` (en Windows, usa WSL). El kit se busca, por orden, en `--kit <ruta>`, en la
 variable `STIBIOS_KIT` o en una caché local (`~/.cache/stibios/kit-<ref>`), clonándolo si falta.
-Por defecto usa la versión del kit con la que se probó (`v0.2.0`); la caché de una rama como `main` se
+Por defecto usa la versión del kit con la que se probó (`v0.3.0`); la caché de una rama como `main` se
 actualiza en cada uso, y con `--kit` avisa si el kit es de otra versión.
 
 ```bash
@@ -126,7 +126,7 @@ stibios-init doctor ~/proyectos/mi-proyecto
 stibios-init new demo --dry-run                  # simula sin escribir
 stibios-init new demo --sin-kit                  # solo las carpetas, sin kit
 stibios-init new demo --kit ~/src/stibios-kit    # usa un kit ya descargado
-stibios-init new demo --kit-ref v0.1.0           # otra versión del kit (por defecto v0.2.0; "main" = la última)
+stibios-init new demo --kit-ref v0.2.0           # otra versión del kit (por defecto v0.3.0; "main" = la última)
 stibios-init list                                # metodologías disponibles
 ```
 
@@ -152,4 +152,4 @@ Doble licencia, a tu elección: [MIT](LICENSE-MIT) o [Apache-2.0](LICENSE-APACHE
 
 ## Relación con stibios-kit
 
-[stibios-kit](https://github.com/Estivbi/stibios-kit) define la base (flujo SDD/TDD, agentes, comandos, MCP). Este repo aporta su instalador multiplataforma; los cambios en la base se hacen en el kit.
+[stibios-kit](https://github.com/Estivbi/stibios-kit) define la base (flujo SDD/TDD, agentes, skills, MCP) para Claude Code, Codex, Antigravity u otra herramienta que lea `AGENTS.md`. Este repo aporta su instalador multiplataforma; los cambios en la base se hacen en el kit.
