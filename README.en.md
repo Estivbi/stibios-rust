@@ -18,8 +18,8 @@ Two command-line tools written in **Rust**:
 Prebuilt binaries for Linux, macOS (Apple Silicon) and Windows, with SHA-256 checksums, are attached to each [release](https://github.com/Estivbi/stibios-rust/releases). To build from source, you need Rust 1.88 or newer. `stibios-init` also needs `bash` and `git` at run time (on Windows, use WSL).
 
 ```bash
-cargo install --locked --git https://github.com/Estivbi/stibios-rust stibios-init
-cargo install --locked --git https://github.com/Estivbi/stibios-rust agent-replay
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 stibios-init
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 agent-replay
 ```
 
 Or build from source:
