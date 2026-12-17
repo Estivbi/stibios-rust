@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Cambiado
+- `stibios-init` descarga por defecto [stibios-kit v0.3.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.3.0) (antes, `v0.2.0`), compatible con Claude Code, Codex y Antigravity (skills en `.agents/skills/`). Para seguir con la anterior: `--kit-ref v0.2.0`.
+- Los README describen el kit como base para varias herramientas de IA, no solo Claude Code.
+
 ## [0.3.0] - 2026-12-15
 
 Probada con [stibios-kit v0.2.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.2.0).

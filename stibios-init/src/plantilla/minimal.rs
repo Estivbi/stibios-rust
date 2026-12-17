@@ -12,7 +12,7 @@ impl GeneradorPlantilla for PlantillaMinimal {
     }
 
     fn descripcion(&self) -> &'static str {
-        "Estructura mínima indispensable con CLAUDE.md y carpetas esenciales"
+        "Estructura mínima indispensable con las carpetas esenciales"
     }
 
     fn generar_elementos(&self, _nombre_proyecto: &str) -> Vec<ElementoEstructura> {

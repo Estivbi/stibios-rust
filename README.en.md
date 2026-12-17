@@ -8,7 +8,7 @@
 
 Two command-line tools written in **Rust**:
 
-1. **`stibios-init`**: the installer for [stibios-kit](https://github.com/Estivbi/stibios-kit), a shared base for working with Claude Code (SDD/TDD workflow, agents, commands, MCP). It creates a project's folders and delegates the rest to the kit's own scripts, so the kit stays the single source of truth.
+1. **`stibios-init`**: the installer for [stibios-kit](https://github.com/Estivbi/stibios-kit), a shared base for working with AI coding tools such as Claude Code, Codex and Antigravity (SDD/TDD workflow, agents, skills, MCP). It creates a project's folders and delegates the rest to the kit's own scripts, so the kit stays the single source of truth.
 2. **`agent-replay`**: an interactive terminal replayer for AI agent sessions (TUI built with Ratatui, plus a plain CLI mode) with tool filters, an event inspector and per-tool timing metrics.
 
 > The code, identifiers and most of the in-tool messages are in Spanish. The Rust crates were written as a learning project following [aprenderust.dev](https://aprenderust.dev/hola-mundo); the milestone table in the [Spanish README](README.md) maps each Rust concept to where it is used.
@@ -32,7 +32,7 @@ cargo test --all
 
 ## `stibios-init`
 
-`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.2.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
+`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.3.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
 
 ```bash
 # New project: creates folders (docs/specs, docs/backlog, tests) and installs the kit
@@ -48,11 +48,11 @@ stibios-init doctor ~/projects/my-project
 stibios-init new demo --dry-run                  # simulate, write nothing
 stibios-init new demo --sin-kit                  # folders only, no kit
 stibios-init new demo --kit ~/src/stibios-kit    # use an already downloaded kit
-stibios-init new demo --kit-ref v0.1.0           # another kit version (default v0.2.0; "main" = latest)
+stibios-init new demo --kit-ref v0.2.0           # another kit version (default v0.3.0; "main" = latest)
 stibios-init list                                # available methodologies
 ```
 
-Kit modules (`--modulos`): `ui`, `seguridad` (security) and `devops`. To pick modules, add your own agents or commands, and learn what gets overwritten on update, read the kit's [customization guide](https://github.com/Estivbi/stibios-kit/blob/main/docs/CUSTOMIZE.md).
+Kit modules (`--modulos`): `ui`, `seguridad` (security) and `devops`. To pick modules, add your own agents or skills, and learn what gets overwritten on update, read the kit's [customization guide](https://github.com/Estivbi/stibios-kit/blob/main/docs/CUSTOMIZE.md).
 
 ## `agent-replay`
 
