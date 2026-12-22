@@ -10,7 +10,7 @@ Probada con [stibios-kit v0.4.0](https://github.com/Estivbi/stibios-kit/releases
 
 ### Cambiado
 - `stibios-init` descarga por defecto [stibios-kit v0.4.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.4.0) (antes, `v0.3.0`): los verificadores `pr-reviewer` y `seguridad` quedan en solo lectura con un hook en Claude Code. Para que Claude Code cargue el hook, abre `claude` una vez en la carpeta del proyecto y acepta la confianza; `stibios-init doctor` avisa si no consta. Para seguir con la anterior: `--kit-ref v0.3.0`.
-- README: `cargo install` fijado a `--tag v0.5.0`.
+- README: `cargo install` fijado a `--tag v0.5.0`, y nota sobre aceptar la confianza en Claude Code.
 
 ## [0.4.0] - 2026-12-17
 

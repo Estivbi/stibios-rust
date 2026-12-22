@@ -112,6 +112,9 @@ variable `STIBIOS_KIT` o en una caché local (`~/.cache/stibios/kit-<ref>`), clo
 Por defecto usa la versión del kit con la que se probó (`v0.4.0`); la caché de una rama como `main` se
 actualiza en cada uso, y con `--kit` avisa si el kit es de otra versión.
 
+Si usas Claude Code, abre `claude` una vez en la carpeta del proyecto y acepta la confianza: sin ella,
+Claude Code no carga el hook que deja en solo lectura a los verificadores. `stibios-init doctor` avisa si no consta.
+
 ```bash
 # Proyecto nuevo: crea carpetas (docs/specs, docs/backlog, tests) e instala el kit
 stibios-init new mi-proyecto --modulos ui,seguridad,devops

@@ -34,6 +34,8 @@ cargo test --all
 
 `stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.4.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
 
+If you use Claude Code, open `claude` once in the project folder and accept the workspace trust dialog: without it, Claude Code does not load the hook that keeps the verifiers read-only. `stibios-init doctor` warns if trust is missing.
+
 ```bash
 # New project: creates folders (docs/specs, docs/backlog, tests) and installs the kit
 stibios-init new my-project --modulos ui,seguridad,devops
