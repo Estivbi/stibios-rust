@@ -37,8 +37,8 @@ Descarga el archivo de tu sistema (Linux, macOS Apple Silicon o Windows) desde l
 
 ```bash
 # Instalar los binarios directamente desde GitHub:
-cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 agent-replay
-cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 stibios-init
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.5.0 agent-replay
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.5.0 stibios-init
 
 # Ejecutar en tu terminal:
 agent-replay
@@ -109,8 +109,11 @@ cargo run -p agent-replay -- --no-tui --solo-errores
 `stibios-init` no copia plantillas del kit: localiza el kit y ejecuta su `install.sh` / `doctor.sh`.
 Requiere `bash` y `git` (en Windows, usa WSL). El kit se busca, por orden, en `--kit <ruta>`, en la
 variable `STIBIOS_KIT` o en una caché local (`~/.cache/stibios/kit-<ref>`), clonándolo si falta.
-Por defecto usa la versión del kit con la que se probó (`v0.3.0`); la caché de una rama como `main` se
+Por defecto usa la versión del kit con la que se probó (`v0.4.0`); la caché de una rama como `main` se
 actualiza en cada uso, y con `--kit` avisa si el kit es de otra versión.
+
+Si usas Claude Code, abre `claude` una vez en la carpeta del proyecto y acepta la confianza: sin ella,
+Claude Code no carga el hook que deja en solo lectura a los verificadores. `stibios-init doctor` avisa si no consta.
 
 ```bash
 # Proyecto nuevo: crea carpetas (docs/specs, docs/backlog, tests) e instala el kit
@@ -126,7 +129,7 @@ stibios-init doctor ~/proyectos/mi-proyecto
 stibios-init new demo --dry-run                  # simula sin escribir
 stibios-init new demo --sin-kit                  # solo las carpetas, sin kit
 stibios-init new demo --kit ~/src/stibios-kit    # usa un kit ya descargado
-stibios-init new demo --kit-ref v0.2.0           # otra versión del kit (por defecto v0.3.0; "main" = la última)
+stibios-init new demo --kit-ref v0.2.0           # otra versión del kit (por defecto v0.4.0; "main" = la última)
 stibios-init list                                # metodologías disponibles
 ```
 

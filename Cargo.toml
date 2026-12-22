@@ -3,7 +3,7 @@ resolver = "2"
 members = ["agent-replay", "stibios-init"]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 rust-version = "1.88"
 authors = ["Carolina Rodriguez Barcena <94956228+Estivbi@users.noreply.github.com>"]
