@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-22
+
+Probada con [stibios-kit v0.4.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.4.0).
+
+### Cambiado
+- `stibios-init` descarga por defecto [stibios-kit v0.4.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.4.0) (antes, `v0.3.0`): los verificadores `pr-reviewer` y `seguridad` quedan en solo lectura con un hook en Claude Code. Para que Claude Code cargue el hook, abre `claude` una vez en la carpeta del proyecto y acepta la confianza; `stibios-init doctor` avisa si no consta. Para seguir con la anterior: `--kit-ref v0.3.0`.
+- README: `cargo install` fijado a `--tag v0.5.0`.
+
 ## [0.4.0] - 2026-12-17
 
 Probada con [stibios-kit v0.3.0](https://github.com/Estivbi/stibios-kit/releases/tag/v0.3.0).
@@ -45,7 +53,8 @@ Primera versión pública de `agent-replay` y `stibios-init`. Probada con [stibi
 - `stibios-init` ya no duplica la configuración, los agentes ni los comandos del kit.
 - La versión que muestran `--version` y `list` sale de `Cargo.toml`.
 
-[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.4.0...HEAD
+[Sin publicar]: https://github.com/Estivbi/stibios-rust/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Estivbi/stibios-rust/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Estivbi/stibios-rust/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Estivbi/stibios-rust/releases/tag/v0.2.0

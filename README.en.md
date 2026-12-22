@@ -18,8 +18,8 @@ Two command-line tools written in **Rust**:
 Prebuilt binaries for Linux, macOS (Apple Silicon) and Windows, with SHA-256 checksums, are attached to each [release](https://github.com/Estivbi/stibios-rust/releases). To build from source, you need Rust 1.88 or newer. `stibios-init` also needs `bash` and `git` at run time (on Windows, use WSL).
 
 ```bash
-cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 stibios-init
-cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.4.0 agent-replay
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.5.0 stibios-init
+cargo install --locked --git https://github.com/Estivbi/stibios-rust --tag v0.5.0 agent-replay
 ```
 
 Or build from source:
@@ -32,7 +32,7 @@ cargo test --all
 
 ## `stibios-init`
 
-`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.3.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
+`stibios-init` does not copy templates from the kit. It locates the kit and runs its `install.sh` and `doctor.sh`. The kit is looked up, in order, in `--kit <path>`, in the `STIBIOS_KIT` environment variable, or in a local cache (`~/.cache/stibios/kit-<ref>`), cloning it if missing. By default it uses the kit version it was tested with (`v0.4.0`); the cache of a branch such as `main` is refreshed on every use, and with `--kit` it warns if the kit is a different version.
 
 ```bash
 # New project: creates folders (docs/specs, docs/backlog, tests) and installs the kit
@@ -48,7 +48,7 @@ stibios-init doctor ~/projects/my-project
 stibios-init new demo --dry-run                  # simulate, write nothing
 stibios-init new demo --sin-kit                  # folders only, no kit
 stibios-init new demo --kit ~/src/stibios-kit    # use an already downloaded kit
-stibios-init new demo --kit-ref v0.2.0           # another kit version (default v0.3.0; "main" = latest)
+stibios-init new demo --kit-ref v0.2.0           # another kit version (default v0.4.0; "main" = latest)
 stibios-init list                                # available methodologies
 ```
 
